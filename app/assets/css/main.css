@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primario: #F5A623;
+    --color-secundario: #2ECC71;
+    --color-acento: #E91E8C;
+    --color-fondo: #0A0A0A;
+    --color-superficie: #141414;
+    --color-texto: #F0EAD6;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-fondo text-texto font-sans antialiased;
+  }
+
+  ::selection {
+    background-color: #F5A623;
+    color: #0A0A0A;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0A0A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #F5A623;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-8 py-3 bg-primario text-fondo font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(245,166,35,0.5)] active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-8 py-3 border-2 border-primario text-primario font-semibold rounded-full transition-all duration-300 hover:bg-primario hover:text-fondo active:scale-95;
+  }
+
+  .card-glass {
+    @apply bg-superficie/80 backdrop-blur-sm border border-white/5 rounded-2xl;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primario via-acento to-secundario bg-clip-text text-transparent;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28 px-4 md:px-8 lg:px-16;
+  }
+}
+
+/* Transiciones de página */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+/* Animación de reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Flip card 3D */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  position: absolute;
+  inset: 0;
+}
+
+/* Animación de pulso dorado */
+@keyframes golden-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.4); }
+  50% { box-shadow: 0 0 0 15px rgba(245, 166, 35, 0); }
+}
+
+.pulse-golden {
+  animation: golden-pulse 2s infinite;
+}
+
+/* Línea decorativa animada */
+@keyframes expand-line {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.line-expand {
+  animation: expand-line 0.8s ease forwards;
+}

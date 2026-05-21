@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alegrías de Mi Tierra — Ballet Folclórico y Danza del Gran Diablo Chorrerano. Orgullo folclórico de Panamá.">
+  <title>Alegrías de Mi Tierra — Folclore Panameño</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* =====================================================
+       VARIABLES
+    ===================================================== */
+    :root {
+      --rojo:       #C0392B;
+      --rojo-vivo:  #E74C3C;
+      --dorado:     #C89B2A;
+      --dorado-bri: #F5C842;
+      --azul:       #1B4F8A;
+      --azul-rey:   #2471A3;
+      --verde:      #1B6B3A;
+      --verde-sel:  #27AE60;
+      --negro:      #0A0A0A;
+      --negro-s:    #141427;
+      --crema:      #F5EDD8;
+      --gris-osc:   #1E1E1E;
+      --trans-oro:  rgba(245,200,66,.25);
+    }
+
+    /* =====================================================
+       RESET & BASE
+    ===================================================== */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:'Lora',Georgia,serif;
+      background:var(--negro);
+      color:var(--crema);
+      overflow-x:hidden;
+    }
+    img { display:block; max-width:100%; }
+    a  { color:inherit; }
+
+    /* =====================================================
+       TIPOGRAFÍA UTILITARIA
+    ===================================================== */
+    .t-display { font-family:'Abril Fatface',cursive; }
+    .t-serif   { font-family:'Playfair Display',Georgia,serif; }
+
+    .section-title {
+      font-family:'Abril Fatface',cursive;
+      font-size:clamp(2.4rem,5.5vw,4.2rem);
+      line-height:1.05;
+      margin-bottom:.8rem;
+    }
+    .section-sub {
+      font-family:'Playfair Display',serif;
+      font-style:italic;
+      font-size:1.05rem;
+      opacity:.78;
+      margin-bottom:3rem;
+      line-height:1.7;
+    }
+    .accent-bar {
+      width:55px; height:4px;
+      background:linear-gradient(90deg,var(--rojo),var(--dorado-bri));
+      margin:1.2rem 0 2rem;
+    }
+
+    /* =====================================================
+       LAYOUT
+    ===================================================== */
+    .container { max-width:1180px; margin:0 auto; padding:0 2rem; }
+
+    /* =====================================================
+       BOTONES
+    ===================================================== */
+    .btn {
+      display:inline-block;
+      padding:.95rem 2.4rem;
+      font-family:'Playfair Display',serif;
+      font-weight:700;
+      font-size:.95rem;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      text-decoration:none;
+      cursor:pointer;
+      border:none;
+      position:relative;
+      overflow:hidden;
+      transition:transform .3s,box-shadow .3s,background .3s;
+    }
+    .btn::after {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:rgba(255,255,255,.12);
+      transform:translateX(-110%) skewX(-15deg);
+      transition:transform .4s;
+    }
+    .btn:hover::after { transform:translateX(110%) skewX(-15deg); }
+
+    .btn-rojo {
+      background:var(--rojo);
+      color:#fff;
+      clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+    }
+    .btn-rojo:hover {
+      background:var(--rojo-vivo);
+      transform:translateY(-4px);
+      box-shadow:0 12px 35px rgba(192,57,43,.55);
+    }
+    .btn-oro {
+      background:transparent;
+      color:var(--dorado-bri);
+      border:2px solid var(--dorado-bri);
+      clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+    }
+    .btn-oro:hover {
+      background:var(--dorado-bri);
+      color:var(--negro);
+      transform:translateY(-4px);
+      box-shadow:0 12px 35px rgba(245,200,66,.45);
+    }
+    .btn-verde {
+      background:var(--verde);
+      color:#fff;
+      clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+    }
+    .btn-verde:hover {
+      background:var(--verde-sel);
+      transform:translateY(-4px);
+    }
+
+    /* =====================================================
+       ANIMACIONES KEYFRAMES
+    ===================================================== */
+    @keyframes fadeUp   { from{opacity:0;transform:translateY(55px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeLeft { from{opacity:0;transform:translateX(-55px)} to{opacity:1;transform:translateX(0)} }
+    @keyframes fadeRight{ from{opacity:0;transform:translateX(55px)} to{opacity:1;transform:translateX(0)} }
+    @keyframes float    { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+    @keyframes pulse-glow {
+      0%,100%{box-shadow:0 0 20px rgba(245,200,66,.25)}
+      50%{box-shadow:0 0 60px rgba(245,200,66,.75)}
+    }
+    @keyframes shimmer {
+      0%{background-position:-300% center}
+      100%{background-position:300% center}
+    }
+    @keyframes spin { to{transform:rotate(360deg)} }
+    @keyframes confettiFall {
+      0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+      100%{transform:translateY(100vh) rotate(720deg);opacity:0}
+    }
+
+    /* Scroll-reveal */
+    .sr {
+      opacity:0;
+      transform:translateY(45px);
+      transition:opacity .75s ease,transform .75s ease;
+    }
+    .sr.visible { opacity:1; transform:translateY(0); }
+    .sr-left  { opacity:0; transform:translateX(-45px); transition:opacity .75s,transform .75s; }
+    .sr-right { opacity:0; transform:translateX(45px);  transition:opacity .75s,transform .75s; }
+    .sr-left.visible,.sr-right.visible { opacity:1; transform:translateX(0); }
+
+    /* =====================================================
+       NAVBAR
+    ===================================================== */
+    #navbar {
+      position:fixed;
+      inset:0 0 auto;
+      z-index:999;
+      padding:1.5rem 2.5rem;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      transition:all .4s;
+    }
+    #navbar.scrolled {
+      background:rgba(10,10,10,.97);
+      padding:1rem 2.5rem;
+      border-bottom:2px solid var(--dorado);
+      box-shadow:0 4px 30px rgba(0,0,0,.6);
+    }
+    .nav-logo {
+      font-family:'Abril Fatface',cursive;
+      font-size:1.35rem;
+      color:var(--dorado-bri);
+      text-decoration:none;
+      letter-spacing:1px;
+    }
+    .nav-logo span { color:var(--rojo-vivo); }
+
+    .nav-links {
+      display:flex;
+      list-style:none;
+      gap:1.8rem;
+      align-items:center;
+    }
+    .nav-links a {
+      text-decoration:none;
+      color:var(--crema);
+      font-family:'Playfair Display',serif;
+      font-size:.85rem;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      position:relative;
+      transition:color .3s;
+    }
+    .nav-links a::after {
+      content:'';
+      position:absolute;
+      bottom:-4px; left:0;
+      width:0; height:2px;
+      background:var(--dorado-bri);
+      transition:width .3s;
+    }
+    .nav-links a:hover { color:var(--dorado-bri); }
+    .nav-links a:hover::after { width:100%; }
+
+    .nav-cta-link {
+      background:var(--rojo) !important;
+      color:#fff !important;
+      padding:.55rem 1.4rem;
+      clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+      transition:background .3s !important;
+    }
+    .nav-cta-link::after { display:none !important; }
+    .nav-cta-link:hover { background:var(--rojo-vivo) !important; color:#fff !important; }
+
+    .hamburger {
+      display:none;
+      flex-direction:column;
+      gap:5px;
+      cursor:pointer;
+      background:none;
+      border:none;
+      padding:5px;
+    }
+    .hamburger span {
+      display:block;
+      width:26px; height:2px;
+      background:var(--dorado-bri);
+      transition:all .3s;
+    }
+    .hamburger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2){ opacity:0; }
+    .hamburger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+    @media(max-width:900px){
+      .hamburger{display:flex;}
+      .nav-links {
+        display:none;
+        flex-direction:column;
+        position:absolute;
+        top:100%; left:0; right:0;
+        background:rgba(10,10,10,.98);
+        padding:2rem;
+        gap:1.4rem;
+        border-top:1px solid rgba(245,200,66,.3);
+      }
+      .nav-links.open{display:flex;}
+    }
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+    #hero {
+      min-height:100vh;
+      position:relative;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(ellipse at 68% 45%, rgba(192,57,43,.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 75%, rgba(212,160,23,.2) 0%, transparent 50%),
+        linear-gradient(145deg,#050510 0%,#0D1A2E 40%,#1B4F8A 80%,#0A0A0A 100%);
+      z-index:0;
+    }
+    #hero-canvas {
+      position:absolute;
+      inset:0;
+      z-index:1;
+    }
+    .hero-content {
+      position:relative;
+      z-index:2;
+      padding:0 2rem;
+      margin-left:max(2rem,7vw);
+      max-width:860px;
+      animation:fadeUp .9s .1s both;
+    }
+    .hero-badge {
+      display:inline-flex;
+      align-items:center;
+      gap:.6rem;
+      background:rgba(245,200,66,.1);
+      border:1px solid rgba(245,200,66,.5);
+      color:var(--dorado-bri);
+      padding:.4rem 1.3rem;
+      font-family:'Playfair Display',serif;
+      font-size:.8rem;
+      text-transform:uppercase;
+      letter-spacing:3px;
+      margin-bottom:1.8rem;
+      animation:fadeUp .8s .3s both;
+    }
+    .hero-title {
+      font-family:'Abril Fatface',cursive;
+      font-size:clamp(3.2rem,9.5vw,7.5rem);
+      line-height:.92;
+      margin-bottom:1.6rem;
+    }
+    .hero-title .line-1 {
+      display:block;
+      color:var(--crema);
+      animation:fadeLeft .8s .45s both;
+    }
+    .hero-title .line-2 {
+      display:block;
+      background:linear-gradient(90deg,
+        var(--dorado-bri),#FF6B35,var(--rojo-vivo),var(--dorado-bri),var(--dorado-bri));
+      background-size:300% auto;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      animation:shimmer 5s linear infinite, fadeLeft .8s .6s both;
+    }
+    .hero-sub {
+      font-family:'Playfair Display',serif;
+      font-style:italic;
+      font-size:clamp(1rem,2.2vw,1.4rem);
+      color:rgba(245,237,216,.82);
+      margin-bottom:3rem;
+      animation:fadeUp .8s .75s both;
+    }
+    .hero-btns {
+      display:flex;
+      flex-wrap:wrap;
+      gap:1.2rem;
+      animation:fadeUp .8s .9s both;
+    }
+    /* Decoración flotante hero */
+    .hero-deco {
+      position:absolute;
+      right:6%;
+      top:50%;
+      transform:translateY(-50%);
+      z-index:2;
+      display:flex;
+      flex-direction:column;
+      gap:1.2rem;
+      pointer-events:none;
+    }
+    .deco-orb {
+      border-radius:50%;
+    }
+    .deco-orb:nth-child(1){
+      width:190px; height:190px;
+      background:linear-gradient(135deg,var(--rojo) 0%,var(--dorado-bri) 100%);
+      opacity:.65;
+      animation:float 3.5s ease-in-out infinite;
+    }
+    .deco-orb:nth-child(2){
+      width:120px; height:120px;
+      background:linear-gradient(135deg,var(--azul-rey) 0%,var(--verde-sel) 100%);
+      opacity:.55;
+      align-self:flex-end;
+      animation:float 3.5s 0.6s ease-in-out infinite;
+    }
+    .deco-orb:nth-child(3){
+      width:80px; height:80px;
+      background:linear-gradient(135deg,var(--dorado-bri) 0%,var(--rojo-vivo) 100%);
+      opacity:.75;
+      animation:float 3.5s 1.1s ease-in-out infinite;
+    }
+    .hero-scroll {
+      position:absolute;
+      bottom:2.5rem;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:2;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:.4rem;
+      animation:float 2.2s ease-in-out infinite;
+      cursor:pointer;
+      text-decoration:none;
+    }
+    .hero-scroll span {
+      font-family:'Playfair Display',serif;
+      font-size:.7rem;
+      letter-spacing:3px;
+      text-transform:uppercase;
+      color:rgba(245,200,66,.7);
+    }
+    .hero-scroll i { color:var(--dorado-bri); font-size:1.2rem; }
+
+    @media(max-width:900px){
+      .hero-deco{display:none;}
+      .hero-content{margin-left:0;}
+    }
+
+    /* =====================================================
+       QUIÉNES SOMOS
+    ===================================================== */
+    #quienes {
+      background:var(--negro-s);
+      padding:120px 0;
+      position:relative;
+      clip-path:polygon(0 55px,100% 0,100% calc(100% - 55px),0 100%);
+      margin:-55px 0;
+      z-index:1;
+    }
+    .quienes-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:6rem;
+      align-items:center;
+    }
+    .quienes-text .section-title { color:var(--dorado-bri); }
+    .quienes-text p {
+      line-height:1.95;
+      color:rgba(245,237,216,.85);
+      margin-bottom:1.3rem;
+    }
+    /* Estadísticas */
+    .stats-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1.4rem;
+    }
+    .stat-card {
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(212,160,23,.3);
+      padding:2rem 1.5rem;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      transition:all .4s;
+      clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+    }
+    .stat-card::before {
+      content:'';
+      position:absolute;
+      top:0; left:0; right:0;
+      height:3px;
+      background:linear-gradient(90deg,var(--rojo),var(--dorado-bri),var(--verde-sel));
+    }
+    .stat-card:hover {
+      border-color:var(--dorado-bri);
+      transform:translateY(-6px);
+      background:rgba(245,200,66,.06);
+      animation:pulse-glow 2s infinite;
+    }
+    .stat-num {
+      font-family:'Abril Fatface',cursive;
+      font-size:3.2rem;
+      color:var(--dorado-bri);
+      line-height:1;
+      display:block;
+    }
+    .stat-lbl {
+      font-family:'Playfair Display',serif;
+      font-size:.82rem;
+      color:rgba(245,237,216,.65);
+      text-transform:uppercase;
+      letter-spacing:2px;
+      margin-top:.5rem;
+      display:block;
+    }
+
+    @media(max-width:960px){
+      .quienes-grid{ grid-template-columns:1fr; gap:3rem; }
+    }
+
+    /* =====================================================
+       NUESTROS GRUPOS
+    ===================================================== */
+    #grupos {
+      padding:110px 0;
+      background:var(--negro);
+      position:relative;
+      overflow:hidden;
+      z-index:2;
+    }
+    #grupos::before {
+      content:'';
+      position:absolute;
+      top:-300px; right:-300px;
+      width:700px; height:700px;
+      background:radial-gradient(circle,rgba(192,57,43,.08) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .grupos-header { text-align:center; margin-bottom:4.5rem; }
+    .grupos-header .section-title { color:var(--crema); }
+
+    .grupos-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:2.5rem;
+    }
+    .grupo-card {
+      position:relative;
+      transition:transform .5s;
+    }
+    .grupo-card:hover{ transform:translateY(-12px); }
+
+    .grupo-inner {
+      padding:3.5rem 3rem;
+      position:relative;
+      overflow:hidden;
+      height:100%;
+    }
+    .grupo-card.ballet .grupo-inner {
+      background:linear-gradient(145deg,#0D2B5E 0%,#1B4F8A 100%);
+      clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px));
+    }
+    .grupo-card.diablos .grupo-inner {
+      background:linear-gradient(145deg,#4A0E0E 0%,#C0392B 60%,#7A2900 100%);
+      clip-path:polygon(28px 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%,0 28px);
+    }
+    .grupo-inner::before {
+      content:'';
+      position:absolute;
+      top:-40%; right:-40%;
+      width:180%; height:180%;
+      background:radial-gradient(circle,rgba(255,255,255,.05) 0%,transparent 60%);
+      pointer-events:none;
+    }
+    .grupo-icon {
+      font-size:4rem;
+      margin-bottom:1.5rem;
+      display:block;
+      animation:float 4s ease-in-out infinite;
+    }
+    .grupo-inner h3 {
+      font-family:'Abril Fatface',cursive;
+      font-size:1.9rem;
+      color:var(--dorado-bri);
+      margin-bottom:1rem;
+      line-height:1.2;
+    }
+    .grupo-inner p {
+      color:rgba(255,255,255,.85);
+      line-height:1.85;
+      margin-bottom:2rem;
+    }
+    .region-badges { display:flex; flex-wrap:wrap; gap:.6rem; }
+    .region-badge {
+      background:rgba(255,255,255,.1);
+      border:1px solid rgba(255,255,255,.25);
+      color:#fff;
+      padding:.3rem .85rem;
+      font-family:'Playfair Display',serif;
+      font-size:.72rem;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      transition:all .3s;
+    }
+    .region-badge:hover {
+      background:rgba(245,200,66,.3);
+      border-color:var(--dorado-bri);
+    }
+    .grupo-deco {
+      position:absolute;
+      bottom:-40px; right:-40px;
+      width:160px; height:160px;
+      border-radius:50%;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.08);
+      pointer-events:none;
+    }
+
+    @media(max-width:900px){
+      .grupos-grid{ grid-template-columns:1fr; }
+    }
+
+    /* =====================================================
+       DIRECTOR
+    ===================================================== */
+    #director {
+      padding:110px 0;
+      background:linear-gradient(160deg,var(--negro-s) 0%,#0B1822 100%);
+      position:relative;
+      overflow:hidden;
+      z-index:1;
+    }
+    #director::before {
+      content:'"';
+      position:absolute;
+      top:0; left:1rem;
+      font-family:'Abril Fatface',cursive;
+      font-size:22rem;
+      color:rgba(245,200,66,.04);
+      line-height:1;
+      pointer-events:none;
+    }
+    .director-grid {
+      display:grid;
+      grid-template-columns:380px 1fr;
+      gap:5.5rem;
+      align-items:start;
+    }
+    .director-photo { position:relative; }
+    .photo-placeholder {
+      width:100%; aspect-ratio:3/4;
+      background:linear-gradient(145deg,#1B4F8A 0%,#C0392B 55%,#D4A017 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:6rem;
+      color:rgba(255,255,255,.25);
+      clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,36px 100%,0 calc(100% - 36px));
+      position:relative;
+      overflow:hidden;
+    }
+    .photo-placeholder::after {
+      content:'[FOTO DEL DIRECTOR]';
+      position:absolute;
+      bottom:1rem;
+      font-family:'Playfair Display',serif;
+      font-size:.8rem;
+      color:rgba(255,255,255,.5);
+      text-align:center;
+      width:100%;
+    }
+    .photo-frame {
+      position:absolute;
+      top:-14px; left:-14px;
+      right:14px; bottom:14px;
+      border:2px solid var(--dorado);
+      clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,36px 100%,0 calc(100% - 36px));
+      pointer-events:none;
+    }
+    .director-info .section-title { color:var(--dorado-bri); }
+    .director-name {
+      font-family:'Playfair Display',serif;
+      font-size:1.75rem;
+      color:var(--crema);
+      font-style:italic;
+      margin-bottom:.4rem;
+    }
+    .director-rol {
+      font-family:'Playfair Display',serif;
+      color:var(--rojo-vivo);
+      text-transform:uppercase;
+      letter-spacing:3px;
+      font-size:.85rem;
+      margin-bottom:2rem;
+    }
+    .director-info > p {
+      color:rgba(245,237,216,.85);
+      line-height:1.95;
+      margin-bottom:1.2rem;
+    }
+    .achievements { display:flex; flex-direction:column; gap:.9rem; margin-top:2rem; }
+    .achievement {
+      display:flex;
+      gap:1rem;
+      align-items:flex-start;
+      padding:1rem 1.2rem;
+      background:rgba(255,255,255,.04);
+      border-left:3px solid var(--dorado);
+      transition:border-color .3s,background .3s;
+    }
+    .achievement:hover {
+      background:rgba(245,200,66,.06);
+      border-color:var(--dorado-bri);
+    }
+    .achievement i { color:var(--dorado-bri); font-size:1.1rem; margin-top:.2rem; flex-shrink:0; }
+    .achievement p { color:rgba(245,237,216,.82); font-size:.95rem; line-height:1.6; }
+
+    @media(max-width:960px){
+      .director-grid{ grid-template-columns:1fr; }
+      .director-photo{ max-width:300px; }
+    }
+
+    /* =====================================================
+       DANZANTES
+    ===================================================== */
+    #danzantes {
+      padding:110px 0;
+      background:var(--negro);
+      z-index:2;
+      position:relative;
+    }
+    .danzantes-header { text-align:center; margin-bottom:2.5rem; }
+    .danzantes-header .section-title { color:var(--crema); }
+
+    .filter-buttons {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:.8rem;
+      margin-bottom:3rem;
+    }
+    .filter-btn {
+      padding:.65rem 1.8rem;
+      background:transparent;
+      border:1px solid rgba(212,160,23,.35);
+      color:rgba(245,237,216,.65);
+      font-family:'Playfair Display',serif;
+      font-size:.85rem;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      cursor:pointer;
+      transition:all .3s;
+    }
+    .filter-btn.active,.filter-btn:hover {
+      background:var(--dorado);
+      border-color:var(--dorado);
+      color:var(--negro);
+    }
+
+    .danzantes-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+      gap:2rem;
+    }
+    .danzante-card {
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.07);
+      overflow:hidden;
+      transition:all .4s;
+      cursor:pointer;
+    }
+    .danzante-card:hover {
+      transform:translateY(-9px);
+      border-color:var(--dorado);
+      box-shadow:0 22px 55px rgba(0,0,0,.45);
+    }
+    .danzante-photo {
+      height:230px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:4.5rem;
+      position:relative;
+      overflow:hidden;
+    }
+    .danzante-photo::after {
+      content:'';
+      position:absolute;
+      bottom:0; left:0; right:0;
+      height:45%;
+      background:linear-gradient(to top,rgba(0,0,0,.65),transparent);
+    }
+    .danzante-info { padding:1.5rem; }
+    .danzante-info h4 {
+      font-family:'Playfair Display',serif;
+      font-size:1.05rem;
+      color:var(--dorado-bri);
+      margin-bottom:.25rem;
+    }
+    .danzante-role {
+      font-size:.85rem;
+      color:rgba(245,237,216,.58);
+      font-style:italic;
+      margin-bottom:.7rem;
+    }
+    .tag {
+      display:inline-block;
+      padding:.22rem .75rem;
+      font-size:.68rem;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      font-weight:700;
+      font-family:'Playfair Display',serif;
+    }
+    .tag-ballet {
+      background:rgba(27,79,138,.4);
+      color:#7EC8E3;
+      border:1px solid rgba(27,79,138,.65);
+    }
+    .tag-diablos {
+      background:rgba(192,57,43,.4);
+      color:#FF9B9B;
+      border:1px solid rgba(192,57,43,.65);
+    }
+    .danzante-card.hidden { display:none; }
+
+    /* =====================================================
+       EVENTOS PASADOS
+    ===================================================== */
+    #eventos-pasados {
+      padding:110px 0;
+      background:linear-gradient(160deg,#0D2035 0%,var(--negro) 100%);
+      z-index:1;
+      position:relative;
+    }
+    .eventos-header { text-align:center; margin-bottom:4rem; }
+    .eventos-header .section-title { color:var(--crema); }
+
+    .eventos-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1.5rem;
+    }
+    .evento-card {
+      position:relative;
+      overflow:hidden;
+      cursor:pointer;
+      min-height:260px;
+      transition:transform .4s;
+    }
+    .evento-card:hover { transform:scale(1.02); }
+    .evento-card:nth-child(1){ grid-column:1/3; }
+    .evento-card:nth-child(4){ grid-column:2/4; }
+
+    .evento-bg {
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:5rem;
+      transition:filter .5s,transform .5s;
+    }
+    .evento-card:hover .evento-bg {
+      filter:brightness(.45);
+      transform:scale(1.08);
+    }
+    .evento-overlay {
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,.9) 30%,rgba(0,0,0,.2) 100%);
+      padding:2rem;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+    }
+    .evento-reveal {
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,.88);
+      border:2px solid var(--dorado);
+      padding:2rem;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      opacity:0;
+      transition:opacity .4s;
+    }
+    .evento-card:hover .evento-reveal { opacity:1; }
+
+    .evento-type-badge {
+      display:inline-block;
+      padding:.28rem .8rem;
+      font-size:.68rem;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      font-weight:700;
+      font-family:'Playfair Display',serif;
+      margin-bottom:.7rem;
+      width:fit-content;
+    }
+    .t-desfile     { background:var(--azul-rey); }
+    .t-festival    { background:var(--rojo); }
+    .t-privado     { background:var(--verde); }
+    .t-intercambio { background:#7A5C00; }
+
+    .evento-overlay h3,.evento-reveal h3 {
+      font-family:'Playfair Display',serif;
+      font-size:1.2rem;
+      color:var(--dorado-bri);
+      margin-bottom:.5rem;
+    }
+    .evento-meta {
+      display:flex;
+      flex-wrap:wrap;
+      gap:.8rem;
+      font-size:.82rem;
+      color:rgba(255,255,255,.7);
+    }
+    .evento-meta span { display:flex; align-items:center; gap:.35rem; }
+    .evento-meta i { color:var(--dorado); }
+
+    @media(max-width:900px){
+      .eventos-grid{ grid-template-columns:1fr 1fr; }
+      .evento-card:nth-child(1),.evento-card:nth-child(4){ grid-column:auto; }
+    }
+    @media(max-width:600px){
+      .eventos-grid{ grid-template-columns:1fr; }
+    }
+
+    /* =====================================================
+       PRÓXIMOS EVENTOS
+    ===================================================== */
+    #proximos {
+      padding:110px 0;
+      background:var(--negro);
+      position:relative;
+      overflow:hidden;
+      z-index:2;
+    }
+    #proximos::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:radial-gradient(ellipse at 25% 50%,rgba(27,79,138,.15) 0%,transparent 60%);
+    }
+    .proximos-header { text-align:center; margin-bottom:4rem; }
+    .proximos-header .section-title { color:var(--crema); }
+
+    .proximos-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:2rem;
+    }
+    .proximo-card {
+      background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+      border:1px solid rgba(212,160,23,.3);
+      padding:2.5rem;
+      position:relative;
+      overflow:hidden;
+      transition:all .4s;
+    }
+    .proximo-card::before {
+      content:'';
+      position:absolute;
+      top:0; left:0; right:0;
+      height:4px;
+      background:linear-gradient(90deg,var(--rojo),var(--dorado-bri));
+    }
+    .proximo-card:hover {
+      border-color:var(--dorado-bri);
+      transform:translateY(-6px);
+      box-shadow:0 22px 55px rgba(0,0,0,.45);
+    }
+    .proximo-card.featured {
+      border-color:var(--dorado);
+      background:linear-gradient(145deg,rgba(245,200,66,.07),rgba(192,57,43,.04));
+    }
+    .proximo-card h3 {
+      font-family:'Playfair Display',serif;
+      font-size:1.35rem;
+      color:var(--dorado-bri);
+      margin-bottom:.5rem;
+    }
+    .proximo-info {
+      display:flex;
+      flex-direction:column;
+      gap:.5rem;
+      margin:1rem 0 1.5rem;
+    }
+    .proximo-info span {
+      display:flex;
+      align-items:center;
+      gap:.7rem;
+      color:rgba(245,237,216,.72);
+      font-size:.9rem;
+    }
+    .proximo-info i { color:var(--dorado); width:16px; }
+
+    .countdown {
+      display:flex;
+      gap:.9rem;
+      margin-bottom:1.8rem;
+    }
+    .cd-unit { text-align:center; flex:1; }
+    .cd-num {
+      font-family:'Abril Fatface',cursive;
+      font-size:2rem;
+      color:var(--rojo-vivo);
+      display:block;
+      background:rgba(0,0,0,.35);
+      padding:.45rem;
+      border:1px solid rgba(192,57,43,.3);
+    }
+    .cd-lbl {
+      font-size:.6rem;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      color:rgba(245,237,216,.45);
+      margin-top:.3rem;
+      display:block;
+    }
+
+    /* =====================================================
+       GALERÍA
+    ===================================================== */
+    #galeria {
+      padding:110px 0;
+      background:var(--negro-s);
+      z-index:1;
+      position:relative;
+    }
+    .galeria-header { text-align:center; margin-bottom:3rem; }
+    .galeria-header .section-title { color:var(--crema); }
+
+    .galeria-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      grid-auto-rows:190px;
+      gap:1rem;
+    }
+    .g-item {
+      position:relative;
+      overflow:hidden;
+      cursor:pointer;
+      transition:transform .4s;
+    }
+    .g-item:nth-child(3n+1)  { grid-row:span 2; }
+    .g-item:nth-child(7n+2)  { grid-column:span 2; }
+
+    .g-item:hover { transform:scale(1.02); z-index:2; }
+
+    .g-bg {
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:3rem;
+      transition:filter .4s,transform .4s;
+    }
+    .g-item:hover .g-bg { filter:brightness(.45); transform:scale(1.06); }
+
+    .g-overlay {
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,.65);
+      border:2px solid var(--dorado-bri);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      opacity:0;
+      transition:opacity .35s;
+    }
+    .g-item:hover .g-overlay { opacity:1; }
+    .g-overlay i { color:var(--dorado-bri); font-size:2rem; }
+
+    .g-item.hidden { display:none; }
+
+    /* Lightbox */
+    .lightbox {
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.96);
+      z-index:9999;
+      display:none;
+      align-items:center;
+      justify-content:center;
+    }
+    .lightbox.open { display:flex; }
+    .lb-content {
+      max-width:90vw;
+      max-height:90vh;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .lb-placeholder {
+      width:70vw; max-width:800px;
+      height:70vh; max-height:600px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:5rem;
+    }
+    .lb-close {
+      position:absolute;
+      top:-3rem; right:0;
+      background:none;
+      border:none;
+      color:#fff;
+      font-size:2rem;
+      cursor:pointer;
+      transition:color .3s;
+    }
+    .lb-close:hover { color:var(--dorado-bri); }
+
+    @media(max-width:900px){
+      .galeria-grid{ grid-template-columns:repeat(3,1fr); }
+      .g-item:nth-child(3n+1){ grid-row:auto; }
+      .g-item:nth-child(7n+2){ grid-column:auto; }
+    }
+    @media(max-width:600px){
+      .galeria-grid{ grid-template-columns:repeat(2,1fr); grid-auto-rows:160px; }
+    }
+
+    /* =====================================================
+       CONTACTO
+    ===================================================== */
+    #contacto {
+      padding:110px 0;
+      background:linear-gradient(160deg,var(--negro) 0%,#0A1A0D 100%);
+      position:relative;
+      overflow:hidden;
+      z-index:2;
+    }
+    #contacto::after {
+      content:'';
+      position:absolute;
+      bottom:0; right:0;
+      width:450px; height:450px;
+      background:radial-gradient(circle,rgba(27,107,58,.12) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .contacto-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:5rem;
+    }
+    .contacto-info .section-title { color:var(--dorado-bri); }
+    .contacto-info > p {
+      color:rgba(245,237,216,.82);
+      line-height:1.9;
+      margin-bottom:2rem;
+    }
+    .contacto-frase {
+      font-family:'Abril Fatface',cursive;
+      font-size:1.6rem;
+      line-height:1.3;
+      color:var(--rojo-vivo);
+      margin-bottom:2.5rem;
+    }
+    .contacto-details { display:flex; flex-direction:column; gap:1.1rem; }
+    .c-item {
+      display:flex;
+      align-items:center;
+      gap:1rem;
+      color:rgba(245,237,216,.78);
+      font-size:.95rem;
+    }
+    .c-icon {
+      width:44px; height:44px;
+      background:rgba(245,200,66,.1);
+      border:1px solid rgba(245,200,66,.3);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--dorado-bri);
+      flex-shrink:0;
+      font-size:1.1rem;
+    }
+
+    .contact-form {
+      display:flex;
+      flex-direction:column;
+      gap:1.1rem;
+    }
+    .form-row {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1.1rem;
+    }
+    .form-group { display:flex; flex-direction:column; gap:.35rem; }
+    .form-group label {
+      font-family:'Playfair Display',serif;
+      font-size:.78rem;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      color:rgba(245,237,216,.55);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      color:var(--crema);
+      padding:.9rem 1.1rem;
+      font-family:'Lora',serif;
+      font-size:1rem;
+      outline:none;
+      transition:all .3s;
+      resize:vertical;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color:var(--dorado);
+      background:rgba(245,200,66,.04);
+      box-shadow:0 0 20px rgba(245,200,66,.12);
+    }
+    .form-group select option { background:var(--negro); }
+
+    @media(max-width:900px){
+      .contacto-grid{ grid-template-columns:1fr; }
+      .form-row{ grid-template-columns:1fr; }
+    }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+    footer {
+      background:var(--negro);
+      border-top:1px solid rgba(212,160,23,.3);
+      padding:5rem 0 2rem;
+      position:relative;
+      z-index:2;
+    }
+    .footer-grid {
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr 1fr;
+      gap:3rem;
+      margin-bottom:3rem;
+    }
+    .footer-logo-text {
+      font-family:'Abril Fatface',cursive;
+      font-size:1.7rem;
+      color:var(--dorado-bri);
+      display:block;
+      margin-bottom:1rem;
+    }
+    .footer-logo-text span { color:var(--rojo-vivo); }
+    .footer-brand p {
+      color:rgba(245,237,216,.55);
+      font-size:.9rem;
+      line-height:1.75;
+      margin-bottom:1.5rem;
+    }
+    .footer-tagline {
+      font-family:'Playfair Display',serif;
+      font-style:italic;
+      color:var(--dorado);
+      font-size:.95rem;
+    }
+    .social-links {
+      display:flex;
+      gap:.7rem;
+      margin-top:1.3rem;
+    }
+    .social-link {
+      width:40px; height:40px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.1);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--crema);
+      text-decoration:none;
+      font-size:1rem;
+      transition:all .3s;
+    }
+    .social-link:hover {
+      background:var(--dorado);
+      border-color:var(--dorado);
+      color:var(--negro);
+      transform:translateY(-3px);
+    }
+    .footer-col h5 {
+      font-family:'Playfair Display',serif;
+      font-size:.85rem;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      color:var(--dorado-bri);
+      margin-bottom:1.2rem;
+    }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:.6rem; }
+    .footer-col a {
+      color:rgba(245,237,216,.55);
+      text-decoration:none;
+      font-size:.9rem;
+      transition:color .3s;
+    }
+    .footer-col a:hover { color:var(--dorado-bri); }
+    .footer-bottom {
+      border-top:1px solid rgba(255,255,255,.07);
+      padding-top:2rem;
+      text-align:center;
+      color:rgba(245,237,216,.35);
+      font-size:.82rem;
+    }
+    @media(max-width:900px){
+      .footer-grid{ grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:580px){
+      .footer-grid{ grid-template-columns:1fr; }
+    }
+
+    /* =====================================================
+       CONFETTI CANVAS
+    ===================================================== */
+    #confetti-canvas {
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:3;
+    }
+
+    /* =====================================================
+       MISC
+    ===================================================== */
+    .divider-diagonal {
+      width:100%;
+      height:70px;
+      background:inherit;
+    }
+    .text-center { text-align:center; }
+    .mt-2 { margin-top:2rem; }
+  </style>
+</head>
+<body>
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Alegrías<span> de Mi Tierra</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#quienes">Nosotros</a></li>
+    <li><a href="#grupos">Grupos</a></li>
+    <li><a href="#director">Director</a></li>
+    <li><a href="#danzantes">Danzantes</a></li>
+    <li><a href="#eventos-pasados">Eventos</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#contacto" class="nav-cta-link">Contrátanos</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <canvas id="hero-canvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-star"></i>
+      Folclore Panameño · Desde La Chorrera
+      <i class="fas fa-star"></i>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="line-1">Alegrías</span>
+      <span class="line-2">de Mi Tierra</span>
+    </h1>
+
+    <p class="hero-sub">
+      Orgullo folclórico de Panamá — arte, tradición y movimiento que celebran<br>
+      el alma viva de nuestra tierra.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#quienes" class="btn btn-rojo">
+        <i class="fas fa-play-circle" style="margin-right:.6rem"></i>Conoce nuestra historia
+      </a>
+      <a href="#contacto" class="btn btn-oro">
+        <i class="fas fa-handshake" style="margin-right:.6rem"></i>Contrátanos para tu evento
+      </a>
+    </div>
+  </div>
+
+  <!-- Decoración flotante -->
+  <div class="hero-deco" aria-hidden="true">
+    <div class="deco-orb"></div>
+    <div class="deco-orb"></div>
+    <div class="deco-orb"></div>
+  </div>
+
+  <a href="#quienes" class="hero-scroll" aria-label="Desplazarse hacia abajo">
+    <span>Descubrir</span>
+    <i class="fas fa-chevron-down"></i>
+  </a>
+</section>
+
+<!-- =====================================================
+     QUIÉNES SOMOS
+===================================================== -->
+<section id="quienes">
+  <div class="container">
+    <div class="quienes-grid">
+      <!-- Texto -->
+      <div class="quienes-text sr-left">
+        <h2 class="section-title">Quiénes Somos</h2>
+        <div class="accent-bar"></div>
+        <p>
+          <strong style="color:var(--dorado-bri)">Alegrías de Mi Tierra</strong> es un grupo de danzas folclóricas
+          panameñas nacido en el corazón de <strong>La Chorrera</strong>, con el
+          propósito de preservar, difundir y celebrar las expresiones culturales
+          más auténticas de nuestra nación.
+        </p>
+        <p>
+          Fundado por un gran artesano y amante de las tradiciones patrias,
+          el grupo reúne a danzantes, músicos y artesanos comprometidos con la
+          identidad panameña. Nuestras presentaciones son una explosión de color,
+          energía y alegría que lleva el folclore a escenarios de todo el país
+          y el mundo.
+        </p>
+        <p>
+          [HISTORIA DEL GRUPO — agregue aquí la historia completa, fundación,
+          primeras presentaciones y evolución del grupo a lo largo de los años.]
+        </p>
+        <a href="#director" class="btn btn-oro" style="margin-top:1rem">
+          Conoce a nuestro director <i class="fas fa-arrow-right" style="margin-left:.5rem"></i>
+        </a>
+      </div>
+
+      <!-- Estadísticas -->
+      <div class="stats-grid sr-right">
+        <div class="stat-card">
+          <span class="stat-num" data-target="15">0</span>
+          <span class="stat-lbl">Años de trayectoria</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="45">0</span>
+          <span class="stat-lbl">Danzantes</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="120">0</span>
+          <span class="stat-lbl">Eventos realizados</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="8">0</span>
+          <span class="stat-lbl">Regiones representadas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     NUESTROS GRUPOS
+===================================================== -->
+<section id="grupos">
+  <div class="container">
+    <div class="grupos-header sr">
+      <h2 class="section-title">Nuestros Grupos</h2>
+      <p class="section-sub">Dos expresiones de la misma alma panameña</p>
+    </div>
+
+    <div class="grupos-grid">
+      <!-- Ballet Folclórico -->
+      <div class="grupo-card ballet sr-left">
+        <div class="grupo-inner">
+          <span class="grupo-icon">💃</span>
+          <h3>Ballet Folclórico de Danzas Panameñas</h3>
+          <p>
+            Presentamos los bailes típicos de las diversas regiones de Panamá con
+            autenticidad y pasión. Desde la gracia de la pollera santeña hasta la
+            energía de las danzas colonenses, cada coreografía cuenta la historia
+            de su tierra. Nuestros trajes típicos — polleras, montunos, naguas —
+            son obras de arte artesanal que brillan sobre el escenario.
+          </p>
+          <div class="region-badges">
+            <span class="region-badge">🌿 La Chorrera</span>
+            <span class="region-badge">🌸 Los Santos</span>
+            <span class="region-badge">🌊 Colón</span>
+            <span class="region-badge">🌴 Darién</span>
+            <span class="region-badge">🏔️ Coclé</span>
+            <span class="region-badge">⭐ Veraguas</span>
+            <span class="region-badge">🎶 Chiriquí</span>
+          </div>
+          <div class="grupo-deco" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Gran Diablo Chorrerano -->
+      <div class="grupo-card diablos sr-right">
+        <div class="grupo-inner">
+          <span class="grupo-icon">🎭</span>
+          <h3>Danza del Gran Diablo Chorrerano</h3>
+          <p>
+            Una de las tradiciones más vistosas y festivas de La Chorrera.
+            El Gran Diablo Chorrerano es un personaje de traje exuberante:
+            máscaras pintadas a mano, cintas multicolores, espejos brillantes
+            y flecos que ondulan con cada movimiento. Su danza es un torbellino
+            de alegría que convierte cualquier espacio en una fiesta popular
+            llena de vida, humor y colorido desbordante.
+          </p>
+          <div class="region-badges">
+            <span class="region-badge">🎭 La Chorrera</span>
+            <span class="region-badge">🪞 Tradición centenaria</span>
+            <span class="region-badge">🎨 Arte en movimiento</span>
+          </div>
+          <div class="grupo-deco" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     DIRECTOR / FUNDADOR
+===================================================== -->
+<section id="director">
+  <div class="container">
+    <div class="director-grid">
+      <!-- Foto -->
+      <div class="director-photo sr-left">
+        <div class="photo-placeholder">
+          <i class="fas fa-user" style="font-size:5rem;opacity:.3"></i>
+        </div>
+        <div class="photo-frame"></div>
+      </div>
+
+      <!-- Info -->
+      <div class="director-info sr-right">
+        <h2 class="section-title">El Fundador</h2>
+        <div class="accent-bar"></div>
+        <p class="director-name">[NOMBRE DEL DIRECTOR]</p>
+        <p class="director-rol">Fundador · Director Artístico · Artesano</p>
+
+        <p class="director-bio">
+          [BIOGRAFÍA — Nativo de La Chorrera, gran artesano y promotor de la cultura
+          panameña. Desde joven se dedicó a preservar las tradiciones folclóricas
+          de su región, convirtiéndose en una figura de referencia para la comunidad
+          cultural del país.]
+        </p>
+        <p class="director-bio">
+          Su trabajo artesanal — máscaras del Diablo Chorrerano, polleras bordadas,
+          montunos de hilo fino — ha sido reconocido en exposiciones nacionales e
+          internacionales. Como director, ha llevado el alma folclórica de Panamá
+          a escenarios de toda la región.
+        </p>
+
+        <div class="achievements">
+          <div class="achievement">
+            <i class="fas fa-trophy"></i>
+            <p>[LOGRO 1 — Premio o reconocimiento destacado del director]</p>
+          </div>
+          <div class="achievement">
+            <i class="fas fa-globe-americas"></i>
+            <p>[LOGRO 2 — Participación internacional o intercambio cultural relevante]</p>
+          </div>
+          <div class="achievement">
+            <i class="fas fa-paint-brush"></i>
+            <p>[LOGRO 3 — Reconocimiento artesanal o exposición destacada]</p>
+          </div>
+          <div class="achievement">
+            <i class="fas fa-users"></i>
+            <p>Más de 15 años formando nuevas generaciones de danzantes panameños</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     NUESTROS DANZANTES
+===================================================== -->
+<section id="danzantes">
+  <div class="container">
+    <div class="danzantes-header sr">
+      <h2 class="section-title">Nuestros Danzantes</h2>
+      <p class="section-sub">El corazón que late en cada presentación</p>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="ballet">Ballet Folclórico</button>
+      <button class="filter-btn" data-filter="diablos">Gran Diablo</button>
+    </div>
+
+    <!-- Grid de danzantes -->
+    <div class="danzantes-grid" id="danzantesGrid">
+
+      <div class="danzante-card sr" data-group="ballet">
+        <div class="danzante-photo" style="background:linear-gradient(145deg,#1B4F8A,#27AE60)">
+          <i class="fas fa-user" style="color:rgba(255,255,255,.3)"></i>
+        </div>
+        <div class="danzante-info">
+          <h4>María Castillo</h4>
+          <p class="danzante-role">Bailarina Principal — Pollera Ocueña</p>
+          <span class="tag tag-ballet">Ballet Folclórico</span>
+        </div>
+      </div>
+
+      <div class="danzante-card sr" data-group="diablos">
+        <div class="danzante-photo" style="background:linear-gradient(145deg,#C0392B,#7A2900)">
+          <i class="fas fa-user" style="color:rgba(255,255,255,.3)"></i>
+        </div>
+        <div class="danzante-info">
+          <h4>Carlos Rodríguez</h4>
+          <p class="danzante-role">Gran Diablo — Figura Central</p>
+          <span class="tag tag-diablos">Gran Diablo</span>
+        </div>
+      </div>
+
+      <div class="danzante-card sr" data-group="ballet">
+        <div class="danzante-photo" style="background:linear-gradient(145deg,#D4A017,#C0392B)">
+          <i class="fas fa-user" style="color:rgba(255,255,255,.3)"></i>
+        </div>
+        <div class="danzante-info">
+          <h4>Sofía Aguilar</h4>
+          <p class="danzante-role">Bailarina — Tamborito y Cumbia</p>
+          <span class="tag tag-ballet">Ballet Folclórico</span>
+        </div>
+      </div>
+
+      <div class="danzante-card sr" data-group="ballet">
+        <div class="danzante-photo" style="background:linear-gradient(145deg,#1B6B3A,#1B4F8A)">
+          <i class="fas fa-user" style="color:rgba(255,255,255,.3)"></i>
+        </div>
+        <div class="danzante-info">
+          <h4>José Herrera</h4>
+          <p class="danzante-role">Músico — Mejorana y Bocona</p>
+          <span class="tag tag-ballet">Ballet Folclórico</span>
+        </div>
+      </div>
+
+      <div class="danzante-card sr" data-group="diablos">
+        <div class="danzante-photo" style="background:linear-gradient(145deg,#7B1F1F,#C0392B)">
+          <i class="fas fa-user" style="color:rgba(255,255,255,.3)"></i>
+        </div>
+        <div class="danzante-info">
+          <h4>Rodrigo Espinosa</h4>
+          <p class="danzante-role">Diablo Segundo — Percusionista</p>
+          <span class="tag tag-diablos">Gran Diablo</span>
+        </div>
+      </div>
+
+      <div class="danzante-card sr" data-group="ballet">
+        <div class="danzante-photo" style="background:linear-gradient(145deg,#2471A3,#D4A017)">
+          <i class="fas fa-user" style="color:rgba(255,255,255,.3)"></i>
+        </div>
+        <div class="danzante-info">
+          <h4>Yolanda Morales</h4>
+          <p class="danzante-role">Bailarina — Congos de Colón</p>
+          <span class="tag tag-ballet">Ballet Folclórico</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     EVENTOS PASADOS
+===================================================== -->
+<section id="eventos-pasados">
+  <div class="container">
+    <div class="eventos-header sr">
+      <h2 class="section-title">Nuestra Trayectoria</h2>
+      <p class="section-sub">Eventos que han marcado nuestra historia</p>
+    </div>
+
+    <div class="eventos-grid">
+
+      <!-- Evento 1 — span 2 cols -->
+      <div class="evento-card sr">
+        <div class="evento-bg" style="background:linear-gradient(135deg,#0D2035,#1B4F8A)">
+          🎉
+        </div>
+        <div class="evento-overlay">
+          <span class="evento-type-badge t-desfile">Desfile</span>
+          <h3>Desfile de Independencia — 3 de Noviembre</h3>
+          <div class="evento-meta">
+            <span><i class="fas fa-calendar"></i> 3 Nov 2023</span>
+            <span><i class="fas fa-map-marker-alt"></i> La Chorrera, Panamá</span>
+          </div>
+        </div>
+        <div class="evento-reveal">
+          <span class="evento-type-badge t-desfile">Desfile</span>
+          <h3>Desfile de Independencia — 3 de Noviembre</h3>
+          <div class="evento-meta" style="margin-top:.8rem">
+            <span><i class="fas fa-calendar"></i> 3 Nov 2023</span>
+            <span><i class="fas fa-map-marker-alt"></i> La Chorrera</span>
+            <span><i class="fas fa-users"></i> 45 danzantes</span>
+          </div>
+          <p style="margin-top:1rem;color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.7">
+            Participación estelar en el desfile cívico más importante de La Chorrera,
+            con más de 3.000 espectadores en las calles.
+          </p>
+        </div>
+      </div>
+
+      <!-- Evento 2 -->
+      <div class="evento-card sr">
+        <div class="evento-bg" style="background:linear-gradient(135deg,#4A0E0E,#C0392B)">
+          🎭
+        </div>
+        <div class="evento-overlay">
+          <span class="evento-type-badge t-festival">Festival</span>
+          <h3>Festival Folclórico Nacional</h3>
+          <div class="evento-meta">
+            <span><i class="fas fa-calendar"></i> Jul 2023</span>
+            <span><i class="fas fa-map-marker-alt"></i> Chitré, Herrera</span>
+          </div>
+        </div>
+        <div class="evento-reveal">
+          <span class="evento-type-badge t-festival">Festival</span>
+          <h3>Festival Folclórico Nacional</h3>
+          <div class="evento-meta" style="margin-top:.8rem">
+            <span><i class="fas fa-calendar"></i> 23 Jul 2023</span>
+            <span><i class="fas fa-map-marker-alt"></i> Chitré</span>
+          </div>
+          <p style="margin-top:1rem;color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.7">
+            Representación de La Chorrera en el festival folclórico más importante
+            del país, en el corazón de la región azuerense.
+          </p>
+        </div>
+      </div>
+
+      <!-- Evento 3 -->
+      <div class="evento-card sr">
+        <div class="evento-bg" style="background:linear-gradient(135deg,#1B6B3A,#0D3B1A)">
+          🌺
+        </div>
+        <div class="evento-overlay">
+          <span class="evento-type-badge t-festival">Festival</span>
+          <h3>Festival de la Mejorana</h3>
+          <div class="evento-meta">
+            <span><i class="fas fa-calendar"></i> Sep 2023</span>
+            <span><i class="fas fa-map-marker-alt"></i> Guararé, Los Santos</span>
+          </div>
+        </div>
+        <div class="evento-reveal">
+          <span class="evento-type-badge t-festival">Festival</span>
+          <h3>Festival de la Mejorana</h3>
+          <div class="evento-meta" style="margin-top:.8rem">
+            <span><i class="fas fa-calendar"></i> Sep 2023</span>
+            <span><i class="fas fa-map-marker-alt"></i> Guararé</span>
+          </div>
+          <p style="margin-top:1rem;color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.7">
+            Invitados especiales al Festival de la Mejorana en Guararé, cuna
+            del folclore panameño, donde danzamos ante miles de asistentes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Evento 4 — span 2 cols -->
+      <div class="evento-card sr">
+        <div class="evento-bg" style="background:linear-gradient(135deg,#3B2400,#8B6914)">
+          🌍
+        </div>
+        <div class="evento-overlay">
+          <span class="evento-type-badge t-intercambio">Intercambio</span>
+          <h3>Intercambio Cultural Internacional</h3>
+          <div class="evento-meta">
+            <span><i class="fas fa-calendar"></i> Feb 2024</span>
+            <span><i class="fas fa-map-marker-alt"></i> San José, Costa Rica</span>
+          </div>
+        </div>
+        <div class="evento-reveal">
+          <span class="evento-type-badge t-intercambio">Intercambio</span>
+          <h3>Intercambio Cultural Internacional</h3>
+          <div class="evento-meta" style="margin-top:.8rem">
+            <span><i class="fas fa-calendar"></i> 10–14 Feb 2024</span>
+            <span><i class="fas fa-map-marker-alt"></i> Costa Rica</span>
+            <span><i class="fas fa-flag"></i> Internacional</span>
+          </div>
+          <p style="margin-top:1rem;color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.7">
+            Participación en el intercambio folclórico centroamericano, llevando
+            las tradiciones panameñas más allá de nuestras fronteras.
+          </p>
+        </div>
+      </div>
+
+      <!-- Evento 5 -->
+      <div class="evento-card sr">
+        <div class="evento-bg" style="background:linear-gradient(135deg,#1B4F8A,#27AE60)">
+          🎊
+        </div>
+        <div class="evento-overlay">
+          <span class="evento-type-badge t-privado">Privado</span>
+          <h3>Gala Privada — Hotel Megápolis</h3>
+          <div class="evento-meta">
+            <span><i class="fas fa-calendar"></i> Dic 2023</span>
+            <span><i class="fas fa-map-marker-alt"></i> Ciudad de Panamá</span>
+          </div>
+        </div>
+        <div class="evento-reveal">
+          <span class="evento-type-badge t-privado">Privado</span>
+          <h3>Gala Privada — Hotel Megápolis</h3>
+          <div class="evento-meta" style="margin-top:.8rem">
+            <span><i class="fas fa-calendar"></i> 18 Dic 2023</span>
+            <span><i class="fas fa-map-marker-alt"></i> Panamá City</span>
+          </div>
+          <p style="margin-top:1rem;color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.7">
+            Presentación especial en gala corporativa de fin de año para más de
+            500 invitados nacionales e internacionales.
+          </p>
+        </div>
+      </div>
+
+    </div><!-- /.eventos-grid -->
+  </div>
+</section>
+
+<!-- =====================================================
+     PRÓXIMOS EVENTOS
+===================================================== -->
+<section id="proximos" style="position:relative;">
+  <canvas id="confetti-canvas"></canvas>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="proximos-header sr">
+      <h2 class="section-title">¡Próximos Eventos!</h2>
+      <p class="section-sub">No te pierdas nuestras próximas presentaciones</p>
+    </div>
+
+    <div class="proximos-grid">
+
+      <!-- Evento próximo 1 — destacado con countdown -->
+      <div class="proximo-card featured sr">
+        <div style="display:inline-block;background:var(--rojo);color:#fff;padding:.25rem .8rem;font-family:'Playfair Display',serif;font-size:.7rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem;">
+          ⭐ Próximo
+        </div>
+        <h3>Desfile del 20 de Diciembre</h3>
+        <div class="proximo-info">
+          <span><i class="fas fa-calendar-alt"></i> 20 de Diciembre, 2025</span>
+          <span><i class="fas fa-map-marker-alt"></i> La Chorrera, Panamá Oeste</span>
+          <span><i class="fas fa-clock"></i> 9:00 AM — Av. Omar Torrijos</span>
+          <span><i class="fas fa-users"></i> Entrada libre al público</span>
+        </div>
+        <!-- Countdown dinámico -->
+        <div class="countdown" id="countdown1">
+          <div class="cd-unit"><span class="cd-num" id="cd1-d">00</span><span class="cd-lbl">Días</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cd1-h">00</span><span class="cd-lbl">Horas</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cd1-m">00</span><span class="cd-lbl">Min</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cd1-s">00</span><span class="cd-lbl">Seg</span></div>
+        </div>
+        <a href="#contacto" class="btn btn-rojo" style="width:100%;text-align:center;">
+          <i class="fas fa-ticket-alt" style="margin-right:.6rem"></i>Reserva tu lugar
+        </a>
+      </div>
+
+      <!-- Evento próximo 2 -->
+      <div class="proximo-card sr">
+        <h3>Festival de Reyes — Folclore y Tradición</h3>
+        <div class="proximo-info">
+          <span><i class="fas fa-calendar-alt"></i> 6 de Enero, 2026</span>
+          <span><i class="fas fa-map-marker-alt"></i> Plaza 5 de Mayo, Ciudad de Panamá</span>
+          <span><i class="fas fa-clock"></i> 4:00 PM — Gran Escenario</span>
+          <span><i class="fas fa-star"></i> Ballet Folclórico y Gran Diablo</span>
+        </div>
+        <a href="#contacto" class="btn btn-oro" style="width:100%;text-align:center;margin-top:1rem">
+          <i class="fas fa-ticket-alt" style="margin-right:.6rem"></i>Reserva tu lugar
+        </a>
+      </div>
+
+      <!-- Evento próximo 3 -->
+      <div class="proximo-card sr">
+        <h3>Festival Folclórico Internacional de Penonomé</h3>
+        <div class="proximo-info">
+          <span><i class="fas fa-calendar-alt"></i> 15 de Marzo, 2026</span>
+          <span><i class="fas fa-map-marker-alt"></i> Penonomé, Coclé</span>
+          <span><i class="fas fa-clock"></i> 10:00 AM — 8:00 PM</span>
+          <span><i class="fas fa-globe-americas"></i> Participación internacional</span>
+        </div>
+        <a href="#contacto" class="btn btn-verde" style="width:100%;text-align:center;margin-top:1rem">
+          <i class="fas fa-ticket-alt" style="margin-right:.6rem"></i>Reserva tu lugar
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     GALERÍA
+===================================================== -->
+<section id="galeria">
+  <div class="container">
+    <div class="galeria-header sr">
+      <h2 class="section-title">Galería</h2>
+      <p class="section-sub">Momentos que capturan nuestra esencia</p>
+    </div>
+
+    <!-- Filtros galería -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-gfilter="all">Todo</button>
+      <button class="filter-btn" data-gfilter="ballet">Ballet Folclórico</button>
+      <button class="filter-btn" data-gfilter="diablo">Gran Diablo</button>
+      <button class="filter-btn" data-gfilter="desfile">Desfiles</button>
+      <button class="filter-btn" data-gfilter="festival">Festivales</button>
+    </div>
+
+    <div class="galeria-grid" id="galeriaGrid">
+
+      <div class="g-item" data-gcat="ballet">
+        <div class="g-bg" style="background:linear-gradient(135deg,#1B4F8A,#27AE60)">💃</div>
+        <div class="g-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+
+      <div class="g-item" data-gcat="diablo">
+        <div class="g-bg" style="background:linear-gradient(135deg,#C0392B,#7A2900)">🎭</div>
+        <div class="g-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+
+      <div class="g-item" data-gcat="desfile">
+        <div class="g-bg" style="background:linear-gradient(135deg,#2471A3,#1B4F8A)">🎉</div>
+        <div class="g-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+
+      <div class="g-item" data-gcat="festival">
+        <div class="g-bg" style="background:linear-gradient(135deg,#D4A017,#C0392B)">🌺</div>
+        <div class="g-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+
+      <div class="g-item" data-gcat="ballet">
+        <div class="g-bg" style="background:linear-gradient(135deg,#1B6B3A,#2471A3)">👗</div>
+        <div class="g-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+
+      <div class="g-item" data-gcat="diablo">
+        <div class="g-bg" style="background:linear-gradient(135deg,#7B1F1F,#C0392B)">🪞</div>
+        <div class="g-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+
+      <div class="g-item" data-gcat="desfile">
+        <div class="g-bg" style="background:linear-gradient(135deg,#0D2B5E,#2471A3)">🥁</div>
+        <div class="g-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+
+      <div class="g-item" data-gcat="festival">
+        <div class="g-bg" style="background:linear-gradient(135deg,#3B2400,#8B6914)">🎶</div>
+        <div class="g-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+
+      <div class="g-item" data-gcat="ballet">
+        <div class="g-bg" style="background:linear-gradient(135deg,#C0392B,#D4A017)">🌸</div>
+        <div class="g-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+
+      <div class="g-item" data-gcat="diablo">
+        <div class="g-bg" style="background:linear-gradient(135deg,#D4A017,#C0392B)">🎨</div>
+        <div class="g-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+
+      <div class="g-item" data-gcat="festival">
+        <div class="g-bg" style="background:linear-gradient(135deg,#1B6B3A,#D4A017)">🏆</div>
+        <div class="g-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+
+      <div class="g-item" data-gcat="desfile">
+        <div class="g-bg" style="background:linear-gradient(135deg,#2471A3,#1B6B3A)">🎊</div>
+        <div class="g-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+
+    </div><!-- /.galeria-grid -->
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <div class="lb-content">
+    <button class="lb-close" id="lbClose" aria-label="Cerrar">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="lb-placeholder" id="lbPlaceholder"></div>
+  </div>
+</div>
+
+<!-- =====================================================
+     CONTACTO
+===================================================== -->
+<section id="contacto">
+  <div class="container">
+    <div class="contacto-grid">
+
+      <!-- Info -->
+      <div class="contacto-info sr-left">
+        <h2 class="section-title">Contrátanos</h2>
+        <div class="accent-bar"></div>
+        <p class="contacto-frase">
+          "¡Que tu evento brille<br>con el alma de Panamá!"
+        </p>
+        <p>
+          Llevamos la magia del folclore panameño a bodas, festivales, eventos
+          corporativos, desfiles y cualquier celebración que merezca el color
+          y la energía de nuestras danzas. Contáctanos y hagamos historia juntos.
+        </p>
+
+        <div class="contacto-details">
+          <div class="c-item">
+            <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <span>La Chorrera, Panamá Oeste, República de Panamá</span>
+          </div>
+          <div class="c-item">
+            <div class="c-icon"><i class="fas fa-phone"></i></div>
+            <span>[NÚMERO DE TELÉFONO]</span>
+          </div>
+          <div class="c-item">
+            <div class="c-icon"><i class="fas fa-envelope"></i></div>
+            <span>[CORREO ELECTRÓNICO]</span>
+          </div>
+          <div class="c-item">
+            <div class="c-icon"><i class="fab fa-instagram"></i></div>
+            <span>@AlegriasDeMyTierra</span>
+          </div>
+          <div class="c-item">
+            <div class="c-icon"><i class="fab fa-whatsapp"></i></div>
+            <span>[NÚMERO DE WHATSAPP]</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="sr-right">
+        <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre completo</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Juan Pérez" required>
+            </div>
+            <div class="form-group">
+              <label for="correo">Correo electrónico</label>
+              <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tipo">Tipo de evento</label>
+              <select id="tipo" name="tipo" required>
+                <option value="" disabled selected>Seleccione...</option>
+                <option>Boda / Matrimonio</option>
+                <option>Festival o Feria</option>
+                <option>Evento Corporativo</option>
+                <option>Quinceañera</option>
+                <option>Desfile</option>
+                <option>Intercambio Cultural</option>
+                <option>Escuela / Universidad</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fecha">Fecha del evento</label>
+              <input type="date" id="fecha" name="fecha">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">Teléfono / WhatsApp</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+507 6000-0000">
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5"
+              placeholder="Cuéntanos sobre tu evento: lugar, número de invitados, duración aproximada..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-rojo" style="width:100%;text-align:center;padding:1.1rem;">
+            <i class="fas fa-paper-plane" style="margin-right:.7rem"></i>
+            Enviar solicitud
+          </button>
+        </form>
+        <div id="formSuccess" style="display:none;margin-top:1.5rem;padding:1.5rem;background:rgba(27,107,58,.2);border:1px solid var(--verde-sel);text-align:center;">
+          <i class="fas fa-check-circle" style="color:var(--verde-sel);font-size:2rem;margin-bottom:.7rem;display:block"></i>
+          <p style="font-family:'Playfair Display',serif;color:var(--verde-sel);font-size:1.1rem;">
+            ¡Mensaje enviado con éxito!<br>
+            <span style="color:rgba(245,237,216,.7);font-size:.9rem">Te contactaremos muy pronto.</span>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <span class="footer-logo-text">Alegrías<span> de Mi Tierra</span></span>
+        <p>
+          Grupo de danzas folclóricas panameñas con sede en La Chorrera.
+          Preservamos y celebramos la identidad cultural de Panamá a través
+          del movimiento, el color y la alegría del folclore.
+        </p>
+        <p class="footer-tagline">"Preservando el alma folclórica de Panamá"</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="footer-col">
+        <h5>Navegación</h5>
+        <ul>
+          <li><a href="#quienes">Quiénes somos</a></li>
+          <li><a href="#grupos">Nuestros grupos</a></li>
+          <li><a href="#director">El fundador</a></li>
+          <li><a href="#danzantes">Danzantes</a></li>
+          <li><a href="#galeria">Galería</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Eventos</h5>
+        <ul>
+          <li><a href="#eventos-pasados">Trayectoria</a></li>
+          <li><a href="#proximos">Próximos eventos</a></li>
+          <li><a href="#contacto">Reservar fecha</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="#contacto">Contrátanos</a></li>
+          <li><a href="#">La Chorrera, Panamá</a></li>
+          <li><a href="#">[Correo electrónico]</a></li>
+          <li><a href="#">[Teléfono / WhatsApp]</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © 2025 Alegrías de Mi Tierra — Ballet Folclórico de Danzas Panameñas &amp;
+        Danza del Gran Diablo Chorrerano.<br>
+        Todos los derechos reservados. Hecho con ❤️ y orgullo panameño.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+<script>
+/* ====================================================
+   NAVBAR — scroll behavior + hamburger
+==================================================== */
+const navbar = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+
+// Cerrar menú al hacer clic en un link
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    navLinks.classList.remove('open');
+  });
+});
+
+/* ====================================================
+   HERO CANVAS — partículas flotantes
+==================================================== */
+(function initHeroCanvas() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx    = canvas.getContext('2d');
+
+  const COLORS = ['#F5C842','#E74C3C','#27AE60','#2471A3','#F5EDD8','#C0392B'];
+  const SHAPES = ['circle','diamond','star'];
+  const NUM    = 80;
+
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  class Particle {
+    constructor() { this.reset(true); }
+    reset(init) {
+      this.x     = Math.random() * W;
+      this.y     = init ? Math.random() * H : H + 20;
+      this.size  = Math.random() * 5 + 2;
+      this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      this.shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+      this.vx    = (Math.random() - .5) * .6;
+      this.vy    = -(Math.random() * .8 + .2);
+      this.alpha = Math.random() * .6 + .3;
+      this.life  = Math.random() * 300 + 200;
+      this.age   = 0;
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.alpha * (1 - this.age / this.life);
+      ctx.fillStyle   = this.color;
+      ctx.translate(this.x, this.y);
+      if (this.shape === 'circle') {
+        ctx.beginPath();
+        ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (this.shape === 'diamond') {
+        ctx.rotate(Math.PI / 4);
+        ctx.fillRect(-this.size, -this.size, this.size * 2, this.size * 2);
+      } else { // star
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+          const b = a + Math.PI / 5;
+          ctx.lineTo(Math.cos(a) * this.size, Math.sin(a) * this.size);
+          ctx.lineTo(Math.cos(b) * this.size * .4, Math.sin(b) * this.size * .4);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    update() {
+      this.x   += this.vx;
+      this.y   += this.vy;
+      this.age++;
+      if (this.age > this.life || this.y < -30) this.reset(false);
+    }
+  }
+
+  function init() {
+    particles = Array.from({ length: NUM }, () => new Particle());
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', () => { resize(); });
+  resize();
+  init();
+  loop();
+})();
+
+/* ====================================================
+   PARALLAX — hero al hacer scroll
+==================================================== */
+window.addEventListener('scroll', () => {
+  const hero = document.getElementById('hero');
+  const scroll = window.scrollY;
+  if (scroll < window.innerHeight) {
+    const heroContent = hero.querySelector('.hero-content');
+    heroContent.style.transform = `translateY(${scroll * 0.35}px)`;
+    heroContent.style.opacity   = 1 - scroll / (window.innerHeight * 0.75);
+  }
+});
+
+/* ====================================================
+   SCROLL REVEAL — IntersectionObserver
+==================================================== */
+const srEls = document.querySelectorAll('.sr, .sr-left, .sr-right');
+const srObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      srObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+srEls.forEach(el => srObserver.observe(el));
+
+/* ====================================================
+   CONTADORES ANIMADOS
+==================================================== */
+function animateCounter(el, target, duration) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) {
+      el.textContent = target + '+';
+      clearInterval(timer);
+    } else {
+      el.textContent = Math.floor(start);
+    }
+  }, 16);
+}
+
+const statNums = document.querySelectorAll('.stat-num[data-target]');
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const target = parseInt(entry.target.dataset.target);
+      animateCounter(entry.target, target, 1800);
+      statsObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+
+statNums.forEach(el => statsObserver.observe(el));
+
+/* ====================================================
+   FILTRO DE DANZANTES
+==================================================== */
+document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.dataset.filter;
+    document.querySelectorAll('#danzantesGrid .danzante-card').forEach(card => {
+      const match = filter === 'all' || card.dataset.group === filter;
+      card.classList.toggle('hidden', !match);
+    });
+  });
+});
+
+/* ====================================================
+   FILTRO DE GALERÍA
+==================================================== */
+document.querySelectorAll('.filter-btn[data-gfilter]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn[data-gfilter]').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.dataset.gfilter;
+    document.querySelectorAll('#galeriaGrid .g-item').forEach(item => {
+      const match = filter === 'all' || item.dataset.gcat === filter;
+      item.classList.toggle('hidden', !match);
+    });
+  });
+});
+
+/* ====================================================
+   LIGHTBOX
+==================================================== */
+const lightbox = document.getElementById('lightbox');
+const lbPlaceholder = document.getElementById('lbPlaceholder');
+
+document.querySelectorAll('.g-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const bg = item.querySelector('.g-bg');
+    lbPlaceholder.style.background = bg.style.background;
+    lbPlaceholder.innerHTML = bg.innerHTML;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ====================================================
+   COUNTDOWN TIMER — 20 Dic 2025
+==================================================== */
+function updateCountdown() {
+  const target = new Date('2025-12-20T09:00:00');
+  const now    = new Date();
+  const diff   = target - now;
+
+  if (diff <= 0) {
+    ['cd1-d','cd1-h','cd1-m','cd1-s'].forEach(id => {
+      document.getElementById(id).textContent = '00';
+    });
+    return;
+  }
+
+  const days  = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins  = Math.floor((diff % 3600000)  / 60000);
+  const secs  = Math.floor((diff % 60000)    / 1000);
+
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('cd1-d').textContent = pad(days);
+  document.getElementById('cd1-h').textContent = pad(hours);
+  document.getElementById('cd1-m').textContent = pad(mins);
+  document.getElementById('cd1-s').textContent = pad(secs);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ====================================================
+   CONFETTI CANVAS — sección próximos eventos
+==================================================== */
+(function initConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx    = canvas.getContext('2d');
+  const COLS   = ['#F5C842','#E74C3C','#27AE60','#2471A3','#F5EDD8','#C0392B','#D4A017'];
+  let pieces   = [];
+  let W, H;
+
+  function resize() {
+    const section = document.getElementById('proximos');
+    W = canvas.width  = section.offsetWidth;
+    H = canvas.height = section.offsetHeight;
+  }
+
+  class Piece {
+    constructor() {
+      this.x      = Math.random() * W;
+      this.y      = Math.random() * H - H;
+      this.w      = Math.random() * 10 + 5;
+      this.h      = Math.random() * 5 + 3;
+      this.color  = COLS[Math.floor(Math.random() * COLS.length)];
+      this.speed  = Math.random() * 1.5 + 0.5;
+      this.angle  = Math.random() * Math.PI * 2;
+      this.spin   = (Math.random() - .5) * .08;
+      this.drift  = (Math.random() - .5) * .5;
+      this.alpha  = Math.random() * .7 + .3;
+    }
+    update() {
+      this.y     += this.speed;
+      this.x     += this.drift;
+      this.angle += this.spin;
+      if (this.y > H + 10) {
+        this.y = -10;
+        this.x = Math.random() * W;
+      }
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.alpha;
+      ctx.fillStyle   = this.color;
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.angle);
+      ctx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
+      ctx.restore();
+    }
+  }
+
+  function init() {
+    pieces = Array.from({ length: 60 }, () => new Piece());
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    pieces.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  }
+
+  // Solo animar si la sección es visible
+  const sectionObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && pieces.length === 0) {
+      resize();
+      init();
+      loop();
+      window.addEventListener('resize', resize);
+    }
+  }, { threshold: 0.1 });
+  sectionObserver.observe(document.getElementById('proximos'));
+})();
+
+/* ====================================================
+   FORMULARIO DE CONTACTO
+==================================================== */
+function handleFormSubmit(e) {
+  e.preventDefault();
+  const form    = document.getElementById('contactForm');
+  const success = document.getElementById('formSuccess');
+  form.style.display    = 'none';
+  success.style.display = 'block';
+  // En producción: aquí iría el envío real (fetch/ajax)
+}
+
+/* ====================================================
+   SMOOTH ACTIVE NAV LINKS
+==================================================== */
+const sections = document.querySelectorAll('section[id]');
+const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const sTop = section.offsetTop - 100;
+    if (window.scrollY >= sTop) current = section.id;
+  });
+  navAnchors.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current
+      ? 'var(--dorado-bri)' : '';
+  });
+});
+</script>
+
+</body>
+</html>

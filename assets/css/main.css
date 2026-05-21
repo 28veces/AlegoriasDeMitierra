@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-negro text-crema font-body overflow-x-hidden; }
+  h1, h2, h3 { font-family: 'Abril Fatface', cursive; }
+  h4, h5     { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; }
+}
+
+@layer components {
+  /* ── Botones ── */
+  .btn {
+    @apply inline-block font-serif font-bold text-sm tracking-[2px] uppercase
+           no-underline cursor-pointer relative overflow-hidden transition-all duration-300;
+  }
+  .btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.12);
+    transform: translateX(-110%) skewX(-15deg);
+    transition: transform 0.4s;
+  }
+  .btn:hover::after { transform: translateX(110%) skewX(-15deg); }
+
+  .btn-rojo {
+    @apply btn bg-rojo text-white py-4 px-10;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+  .btn-rojo:hover {
+    @apply bg-rojo-v -translate-y-1;
+    box-shadow: 0 12px 35px rgba(192,57,43,0.55);
+  }
+
+  .btn-oro {
+    @apply btn bg-transparent text-dor-b border-2 border-dor-b py-4 px-10;
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+  .btn-oro:hover {
+    background: #F5C842; color: #0A0A0A;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(245,200,66,0.45);
+  }
+
+  .btn-verde {
+    @apply btn bg-verde text-white py-4 px-10;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: background 0.3s, transform 0.3s;
+  }
+  .btn-verde:hover { @apply bg-ver-s -translate-y-1; }
+
+  /* ── Tipografía de sección ── */
+  .section-title {
+    @apply font-display leading-[1.05] mb-3;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+  }
+  .section-sub { @apply font-serif italic text-[1.05rem] opacity-75 leading-relaxed; }
+  .accent-bar  {
+    @apply w-14 h-1 my-5;
+    background: linear-gradient(90deg, #C0392B, #F5C842);
+  }
+
+  /* ── Clip-path reutilizables ── */
+  .clip-chamfer     { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
+  .clip-chamfer-lg  { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px)); }
+  .clip-chamfer-rev { clip-path: polygon(28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%, 0 28px); }
+
+  /* ── Texto degradado animado ── */
+  .text-shimmer {
+    background: linear-gradient(90deg, #F5C842, #FF6B35, #E74C3C, #F5C842, #F5C842);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 5s linear infinite;
+  }
+
+  /* ── Scroll reveal ── */
+  .sr, .sr-left, .sr-right { transition: opacity 0.75s ease, transform 0.75s ease; }
+  .sr       { opacity: 0; transform: translateY(45px); }
+  .sr-left  { opacity: 0; transform: translateX(-45px); }
+  .sr-right { opacity: 0; transform: translateX(45px); }
+  .sr.visible, .sr-left.visible, .sr-right.visible { opacity: 1; transform: translate(0); }
+
+  /* ── Badges de grupo ── */
+  .tag-ballet {
+    @apply inline-block px-2.5 py-0.5 text-[0.68rem] uppercase tracking-wide font-bold font-serif;
+    background: rgba(27,79,138,.4); color: #7EC8E3; border: 1px solid rgba(27,79,138,.65);
+  }
+  .tag-diablos {
+    @apply inline-block px-2.5 py-0.5 text-[0.68rem] uppercase tracking-wide font-bold font-serif;
+    background: rgba(192,57,43,.4); color: #FF9B9B; border: 1px solid rgba(192,57,43,.65);
+  }
+
+  /* ── Inputs del formulario ── */
+  .form-input {
+    @apply w-full bg-white/5 border border-white/10 text-crema font-body text-base
+           outline-none transition-all duration-300 px-4 py-3.5;
+  }
+  .form-input:focus {
+    border-color: #C89B2A;
+    background: rgba(245,200,66,0.04);
+    box-shadow: 0 0 20px rgba(245,200,66,0.12);
+  }
+  .form-input option { background: #0A0A0A; }
+}
