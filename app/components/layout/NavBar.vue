@@ -49,9 +49,7 @@ watch(() => route.path, () => {
       <div class="flex items-center justify-between h-20">
         <!-- Logo -->
         <NuxtLink to="/" class="group flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primario via-acento to-secundario flex items-center justify-center text-fondo font-display font-bold text-sm pulse-golden">
-            A
-          </div>
+          <img src="/logo.jpg" alt="Logo" class="w-10 h-10 rounded-full object-cover pulse-golden">
           <div>
             <p class="font-display font-bold text-primario text-sm leading-none tracking-wider uppercase">Alegría de</p>
             <p class="font-display font-bold text-texto text-base leading-tight tracking-widest uppercase">Mi Tierra</p>

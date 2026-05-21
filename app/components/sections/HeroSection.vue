@@ -1,19 +1,22 @@
 <script setup lang="ts">
 const slides = [
   {
-    img: 'https://picsum.photos/seed/hero01/1920/1080',
+    img: '/images/hero1.jpg',
     titulo: 'Ballet Folklórico',
     subtitulo: 'La elegancia de la pollera panameña',
+    position: 'object-top',
   },
   {
-    img: 'https://picsum.photos/seed/hero02/1920/1080',
+    img: '/images/hero2.jpg',
     titulo: 'Danza del Gran Diablo',
     subtitulo: 'El espectáculo más colorido del folklore',
+    position: 'object-center',
   },
   {
-    img: 'https://picsum.photos/seed/hero03/1920/1080',
+    img: '/images/hero3.jpg',
     titulo: 'Nuestras Regiones',
     subtitulo: 'La riqueza de Panamá en cada movimiento',
+    position: 'object-top',
   },
 ]
 
@@ -50,7 +53,7 @@ onBeforeUnmount(() => clearInterval(autoPlay))
           :src="slide.img"
           :alt="slide.titulo"
           class="w-full h-full object-cover scale-105 transition-transform duration-[8000ms] ease-linear"
-          :class="currentSlide === i ? 'scale-100' : 'scale-105'"
+          :class="[currentSlide === i ? 'scale-100' : 'scale-105', slide.position]"
         >
         <div class="absolute inset-0 bg-gradient-overlay" />
         <div class="absolute inset-0 bg-gradient-to-r from-fondo/60 via-transparent to-transparent" />
@@ -59,9 +62,11 @@ onBeforeUnmount(() => clearInterval(autoPlay))
 
     <!-- Contenido central -->
     <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-4 max-w-5xl mx-auto">
-      <p class="text-primario text-xs font-semibold uppercase tracking-[0.4em] mb-6 animate-pulse-slow">
-        🇵🇦 Folklore Panameño
-      </p>
+      <img
+        src="/logo.jpg"
+        alt="Alegorías de Mi Tierra"
+        class="w-36 h-36 md:w-48 md:h-48 object-contain drop-shadow-2xl mb-6 rounded-full"
+      >
       <h1 class="font-display font-black text-5xl md:text-7xl lg:text-8xl text-texto leading-none mb-4">
         <span class="block">Alegría de</span>
         <span class="gradient-text block">Mi Tierra</span>
